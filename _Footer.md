@@ -1,1 +1,1 @@
-Feel free to open an issue if you find mistakes or enhancements.
+Feel free to open an issue if you find mistakes, enhancements, or would like to see some new documentation.
