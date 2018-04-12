@@ -21,6 +21,7 @@ Some of our high level guidelines:
 - [CSS](https://github.com/factor1/developer-resources/wiki/Code-Standards#css-code-standards)
 - [SCSS](https://github.com/factor1/developer-resources/wiki/Code-Standards#scss-code-standards)
 - [JavaScript](https://github.com/factor1/developer-resources/wiki/Code-Standards#javascript-code-standards)
+- [PHP](https://github.com/factor1/developer-resources/wiki/Code-Standards#php-code-standards)
 
 ## Naming Conventions 
 - As of April 2017 we are working towards all projects using [BEM](http://getbem.com/naming/) naming conventions for HTML/CSS
@@ -147,3 +148,11 @@ Example Code:
 
       });
 ```
+
+## PHP Code Standards
+- We do not follow the WordPress PHP Standard
+- Code must use 2 spaces for indenting (a tab w/ 2 spaces)
+- There must **not** be a hard limit on line length; the soft limit must be 120 characters; lines should be 80 characters or less
+- There **must** be one blank line after the namespace declaration, and there **must** be one blank line after the block of use declarations
+- Closing braces **must** go on the next line after the body
+- Be tidy and well commented 
