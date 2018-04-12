@@ -19,6 +19,7 @@ Some of our high level guidelines:
 - [Naming Conventions](https://github.com/factor1/developer-resources/wiki/Code-Standards#naming-conventions)
 - [HTML](https://github.com/factor1/developer-resources/wiki/Code-Standards#html-code-standards)
 - [CSS](https://github.com/factor1/developer-resources/wiki/Code-Standards#css-code-standards)
+- [SCSS](https://github.com/factor1/developer-resources/wiki/Code-Standards#scss-code-standards)
 
 ## Naming Conventions 
 - As of April 2017 we are working towards all projects using [BEM](http://getbem.com/naming/) naming conventions for HTML/CSS
@@ -60,3 +61,56 @@ Some of our high level guidelines:
 - Use shorthand hex values where available, e.g., `#fff` instead of `#ffffff`
 - Quote attribute values in selectors, e.g., `input[type="text"]`. They’re [only optional in some cases](http://mathiasbynens.be/notes/unquoted-attribute-values#css), and it’s a good practice for consistency
 - Avoid specifying units for zero values, e.g., `margin: 0;` instead of `margin: 0px;`
+
+## SCSS Code Standards
+### Formatting
+- Use the SCSS syntax
+- Use hyphens when naming mixins, extends, classes, functions & variables: `span-columns` not `span_columns` or `spanColumns`
+- Use one space between property and value: `width: 20px` **not** `width:20px`
+- Use a blank line above a selector that has styles
+- Avoid using shorthand properties for only one value: `background-color: #ff0000;`, **not** `background: #ff0000;`
+- Use one space between selector and `{`
+- Use only lowercase except for string values 
+- Don’t add a unit specification after 0 values, unless required by a mixin
+- Use a leading zero in decimal numbers: `0.5` **not** `.5`
+- Use space around operands: `$variable * 1.5`
+- Use single colons for pseudo-elements
+- Use a % unit for the amount/weight when using Sass’s color functions: `darken($color, 20%)`, not `darken($color, 20)`
+
+### Order 
+Declarations should be placed in a “logical” manner, with positioning declarations first and similar items grouped:
+
+```scss
+.home-hero{
+  display: block;
+  position: relative;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #eee;
+  font: bold 16px/1 $open-sans;
+  letter-spacing: 1px;
+  color: $white;
+}
+```
+
+- Place `@extends` and `@includes` at the top of your declaration list
+- Place media queries at the bottom of the component stylesheet
+- Place concatenated selectors second
+- Place pseudo-states and pseudo-elements third
+- Place nested elements fourth
+- Place nested classes fifth
+
+### Selectors 
+- Don’t use ID’s for style
+- Use meaningful names: `$visual-grid-color` **not** `$color` or `$vslgrd-clr`
+- Use ID and class names that are as short as possible but as long as necessary
+- Avoid using the direct descendant selector `>`
+- **Avoid nesting more than 3 selectors deep**
+- Use HTML tags on vague classes that need a qualifier like `header.navigation` not `.navigation`.
+- Avoid using the HTML tag in the class name: `section.news` **not** `section.news-section`
+- Avoid using HTML tags on classes for generic markup like `<div>`, `<span>` - `.widgets` not `div.widgets`
+- Avoid using HTML tags on classes with specific class names like `.featured-articles`
+- Avoid using comma delimited selectors
+- Avoid nesting within a media query as much as possible (this can add a lot of bloat)
+- Use HTML structure for ordering of selectors. Don’t just put styles at the bottom of the Sass file
+- Avoid having files longer than 1000 lines. Use clear and concise sass partials as much as possible
