@@ -1,4 +1,3 @@
-# Device Testing
 We test all of our sites on physical devices we have in office and via [BrowserStack](browserstack.com). The login credentials for BrowserStack can be found in our 1Password account.
 
 Here is our current testing lineup, which can be found in our project contracts as well.
