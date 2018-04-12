@@ -1,3 +1,6 @@
+## Table of Contents
+- [Creating Single Branch Git Repos](https://github.com/factor1/developer-resources/wiki/Deploying-To-Remote-Server-Repositories#creating-single-branch-git-repos)
+
 # Creating Single Branch Git Repos 
 
 When working in a staging or production environment that is **not** Flywheel, it may be useful to create a remote git repo to easily push your changes without using FTP/SFTP clients. This is our preferred way of pushing code changes to servers when we can. (Some servers we can use this method on are servers like factor1.me, ther29.com, or any client hosted on Skywalker - but are not limited to these servers).
