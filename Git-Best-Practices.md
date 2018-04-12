@@ -1,5 +1,3 @@
-# Git Best Practices 
-
 ## Git Ignore
 Every project should include a `.gitignore` file to ignore files that we don't want added to our repository. An example and boilerplate to use would be:
 
