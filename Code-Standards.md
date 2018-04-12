@@ -20,6 +20,7 @@ Some of our high level guidelines:
 - [HTML](https://github.com/factor1/developer-resources/wiki/Code-Standards#html-code-standards)
 - [CSS](https://github.com/factor1/developer-resources/wiki/Code-Standards#css-code-standards)
 - [SCSS](https://github.com/factor1/developer-resources/wiki/Code-Standards#scss-code-standards)
+- [JavaScript](https://github.com/factor1/developer-resources/wiki/Code-Standards#javascript-code-standards)
 
 ## Naming Conventions 
 - As of April 2017 we are working towards all projects using [BEM](http://getbem.com/naming/) naming conventions for HTML/CSS
@@ -114,3 +115,35 @@ Declarations should be placed in a “logical” manner, with positioning declar
 - Avoid nesting within a media query as much as possible (this can add a lot of bloat)
 - Use HTML structure for ordering of selectors. Don’t just put styles at the bottom of the Sass file
 - Avoid having files longer than 1000 lines. Use clear and concise sass partials as much as possible
+
+## JavaScript Code Standards
+- Use strict equality checks (`===` and `!==`) except when comparing against (`null` or `undefined`)
+- Use semicolons at the end of each statement (unless writing in Node)
+- **Prefer single quotes**
+- Use `PascalCase` for classes, `lowerCamelCase` for variables and functions, `SCREAMING_SNAKE_CASE` for constants, `_singleLeadingUnderscore` for private variables and functions.
+- Prefer template strings over string concatenation
+- Prefer array functions like `map` and `forEach` over `for` loops
+- Use `const` for declaring variables that will never be re-assigned, and `let` otherwise (when writing in ES6)
+
+Example Code:
+```js
+      // on scroll events
+      var globalHeader = $('header.global-nav');
+      $(window).scroll(function(){
+
+        if( $(window).scrollTop() > headerHeight ){
+
+          globalHeader
+          .removeClass('clear-nav')
+          .addClass('white-nav');
+
+        } else if ( $(window).scrollTop() <= headerHeight-headerHeight ) {
+
+          globalHeader
+          .addClass('clear-nav')
+          .removeClass('white-nav');
+
+        }
+
+      });
+```
