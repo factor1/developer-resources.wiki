@@ -1,4 +1,3 @@
-# Backing Up WordPress
 Backing up your WordPress files and database is a crucial part of our development process no matter if it is a launched project, or in developement. This _will_ and _can_ save you loads of headaches in case of equipment failure or catastrophic bugs.
 
 ## Backing Up Locally 
