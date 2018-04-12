@@ -1,4 +1,3 @@
-# Getting Started With A WordPress Theme
 At factor1, our bread and butter is custom WordPress themes. We don't buy themes and modify them, which is what makes our work stand out. This doc will help you get started on your next custom factor1 WordPress theme.
 
 ## 1. Gather Assets
