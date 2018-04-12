@@ -53,3 +53,6 @@ Now it's time to get down to brass tax and crank out your theme. From our experi
 - Code Footer
 - Code Home
 - So on and so forth
+
+## Updating Project Readme
+All of our projects should contain a detailed readme about that codebase. We have built a template readme that you can copy and paste into your project and modify [here](https://github.com/factor1/readme-template). Use it on all WordPress Projects.
