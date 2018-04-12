@@ -16,8 +16,8 @@ Some of our high level guidelines:
 - Use spaces after commas, after colons and semicolons, around `{` and before `}`
 
 ## Table Of Contents 
-- [Naming Conventions](https://github.com/factor1/developer-resources/wiki/_new#naming-conventions)
-- [HTML](https://github.com/factor1/developer-resources/wiki/_new#html-code-standards)
+- [Naming Conventions](https://github.com/factor1/developer-resources/wiki/Code-Standards#naming-conventions)
+- [HTML](https://github.com/factor1/developer-resources/wiki/Code-Standards#html-code-standards)
 
 ## Naming Conventions 
 - As of April 2017 we are working towards all projects using [BEM](http://getbem.com/naming/) naming conventions for HTML/CSS
