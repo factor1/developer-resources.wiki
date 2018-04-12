@@ -1,5 +1,3 @@
-# Syncing WordPress Databases With WP Migrate DB Pro
-
 Using the WP Migrate DB Pro plugin we can quickly and easily migrate databases and media files (using the Media Files Add On) from site to site. You can find the activation code in 1Password. 
 
 >**NOTE:** If you are syncing a local WP install with a server side WP install, you will need to _push_ from the local install to the server side install - a server side WP install cannot pull from a local install.
