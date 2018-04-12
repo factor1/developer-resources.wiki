@@ -1,3 +1,7 @@
+We always use source code control. It’s like a time machine. We can work in parallel universes of our source code, experimenting without fear of losing work. Roll back if something goes wrong. [Git](http://git-scm.com/) is an open source source code control system written by Linus Torvalds. It’s fast and makes branching really easy.
+
+From 2013 - 2016 we mainly used [BitBucket](https://bitbucket.org) for 99% of our git repositories. As of July 2016 we have transitioned all new projects to [Github](https://github.com). If you come across a repo you're working on that still resides on BitBucket, move it to GitHub, then change the BitBucket repo's README to indicate the new address.
+
 ## Git Ignore
 Every project should include a `.gitignore` file to ignore files that we don't want added to our repository. An example and boilerplate to use would be:
 
