@@ -1,5 +1,15 @@
 At factor1, our bread and butter is custom WordPress themes. We don't buy themes and modify them, which is what makes our work stand out. This doc will help you get started on your next custom factor1 WordPress theme.
 
+***
+## Table of Contents
+1. [Gather Assets](https://github.com/factor1/developer-resources/wiki/Starting-A-WordPress-Project#1-gather-assets)
+2. [Setup Your Local Environment](https://github.com/factor1/developer-resources/wiki/Starting-A-WordPress-Project#2-setup-your-local-environment)
+3. [Setup Your Theme Path](https://github.com/factor1/developer-resources/wiki/Starting-A-WordPress-Project#3-setup-your-theme-path)
+4. [Initialize A Git Repo & Create A GitHub Repo](https://github.com/factor1/developer-resources/wiki/Starting-A-WordPress-Project#4-initialize-a-git-repo--create-a-github-repo)
+5. [Initialize your theme w/ npm](https://github.com/factor1/developer-resources/wiki/Starting-A-WordPress-Project#5-initialize-your-theme-w-npm)
+6. [Install Prelude & Other npm Packages](https://github.com/factor1/developer-resources/wiki/Starting-A-WordPress-Project#6-install-prelude--other-npm-packages)
+***
+
 ## 1. Gather Assets
 Before you start, be sure that you have all the design files, template tables, and other documentation you may need to get started. Be sure that the design files include all the required WordPress views like a 404 Page, Index View, Single Post View, and default page. If you are missing any of these things be sure to reach out to Matt or the design team immediately so that we can get these issues addressed ASAP. The ultimate goal is that once a project lands in the developers hands, there are as little unknowns as possible.
 
