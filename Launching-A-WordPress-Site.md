@@ -1,11 +1,15 @@
 Once a WordPress site has been reviewed by a designer and the client and approved for launch, it's time to get the site production ready and deployed.
 
+***
+
 ### Table of Contents 
-- Readying Your Code
-- Packaging Your Theme
-- Deploying to Flywheel
-- Deploying to Non-Flywheel Sites
-- Launch Tasks
+- [Readying Your Code](https://github.com/factor1/developer-resources/wiki/Launching-A-WordPress-Site#readying-your-code)
+- [Packaging Your Theme](https://github.com/factor1/developer-resources/wiki/Launching-A-WordPress-Site#packaging-your-theme)
+- [Deploying to Flywheel](https://github.com/factor1/developer-resources/wiki/Launching-A-WordPress-Site#deploying-to-flywheel)
+- [Deploying to Non-Flywheel Sites](https://github.com/factor1/developer-resources/wiki/Launching-A-WordPress-Site#deploying-to-non-flywheel-sites)
+- [Launch Tasks](https://github.com/factor1/developer-resources/wiki/Launching-A-WordPress-Site#launch-tasks)
+
+***
 
 ## Readying Your Code 
 > We will assume that you are using Prelude as your starting theme for the project.
