@@ -31,7 +31,7 @@ If the site will be hosted on Flywheel, deploying is fairly straight forward. Se
 If the site has already been on Flywheel for proofing, just be sure to disable privacy mode and set the DNS information & domain accordingly. 
 
 ## Deploying To Non-Flywheel Sites 
-If a WordPress install does not exist, follow the instructions found in Setting Up A WordPress Install Server-Side (link coming soon).
+If a WordPress install does not exist, follow the instructions found in [Setting Up A WordPress Install Server-Side](https://github.com/factor1/developer-resources/wiki/Setting-Up-A-WordPress-Install-Server-Side).
 
 1. Move existing site to a folder on server called `_OLD` if one exists
 2. Upload your theme to `wp-contents/themes`
