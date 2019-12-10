@@ -1,0 +1,131 @@
+At Factor1 we have some requirements for every site we build to ensure consistency in our sites and to facilitate work on a site you personally may not have built.
+
+## Requirements
+
+### Plugins
+
+- Below is a list of plugins we use on every site:
+- ACF Pro
+- Classic Editor
+- Better Rest Endpoints
+- BackUpWordPress
+- Gravity Forms (also recommended: ACF Gravity Forms add-on)
+- Regenerate Thumbnails
+- Safe SVG
+- Simple Page Ordering
+- Smush Pro
+- WP Migrate DB Pro
+- WPMU Dev Dashboard
+- Yoast
+
+### [Prelude (Our WP starter theme)](http://prelude.factor1.org/getting-started)
+
+We use Prelude as the starting point for every F1 site. The most current stable version is 4.2.5 and should be used until otherwise noted. (A new version of Prelude is currently in progress courtesy of Eric Stout, but this release is not yet ready for production sites.)
+
+`npm install prelude-wp@4.2.5 --save`
+
+#### Tips for working with Prelude 4.2.5 files
+
+1. Store all color and font variables under `assets/scss/settings/_variables.scss` for easy reference/updates
+2. Create a `templates` folder for custom templates (such as home, about, etc.)
+3. Create a `parts` folder for template parts 
+  a. Organize this folder into subfolders based on where the template parts are used
+  b. Create a corresponding `assets/scss/parts` folder that mimics the parts folder for easy reference
+
+![Prelude File Tree](https://github.com/factor1/developer-resources/blob/master/F1%20Tools/file-tree.jpg)
+
+4. Create SCSS partials under `assets/scss/components` for elements such as menu icons, nav styles, buttons, decorative elements, etc.
+5. Always delete unneeded files 
+  - For example, if you have a blog view created (`index.php`) and a category, tag, or author view is the exact same (or close enough that a little conditional logic can handle small differences), delete `archive.php`
+[code snippet of index.php with conditional logic in place]
+  - Refer to the [WP template hierarchy](https://wphierarchy.com/) for help on which templates can be safely deleted
+
+### [Ginger Grid](https://gingergrid.firebaseapp.com/)
+
+We use Ginger Grid as our grid system of choice on every site in lieu of Foundation or Bootstrap. It’s much more lightweight and has been thoroughly tested.
+
+`npm install ginger-grid --save`
+
+
+## Recommendations
+
+### Menus/Navigation
+
+Factor1 does have 2 versions of the Nifty Nav menus available, but the first version is very outdated/unmaintained and should be avoided on new projects. The second version works to a point but has a known bug with menu flickering.
+
+Until that bug is resolved, use the following snippets to create an easy menu system.
+
+[code snippet of menu icon and styles]
+[code snippet of menu block and styles]
+[code snippet of js]
+
+### [Font Awesome](https://fontawesome.com/start)
+
+For sites using Font Awesome, create a kit/project for the site in our Factor1 Font Awesome account (credentials in 1password) and apply the script in `inc/enqueues.php`:
+
+[code snippet of enqueues]
+
+This script can sometimes interfere with page loading, so be sure to add the following snippet to add async and defer attributes to the script (a good place for this snippet would be `inc/tweaks.php`):
+
+[code snippet of async defer FA]
+
+### General Fonts
+
+For fonts we typically use [Typekit](https://fonts.adobe.com/fonts) or [Google Fonts](https://fonts.google.com/). 
+
+For sites using Typekit, create a kit/project for the site in our developer Adobe account (credentials in 1password) and apply the script in `inc/enqueues.php`.
+
+For sites using Google Fonts, add all fonts needed and copy the link into `inc/enqueues.php`.
+
+[code snippet of enqueues]
+
+### Sliders
+
+For sliders, we prefer Ken Wheeler’s [Slick Slider](http://kenwheeler.github.io/slick/). 
+
+`npm install slick-carousel --save`
+
+When customizing slick settings, make sure to create a `_slick-settings.scss` file under `assets/scss/settings` and copy/paste the content from `node_modules/slick-carousel/slick/slick-theme.scss` into the file you created. (Don’t forget to import that file in your `theme.scss file`)
+
+[code snippet of theme.scss]
+
+### Modals
+
+For modals, the library we use is [Micromodal](https://micromodal.now.sh/). 
+
+** We have been running into conflicts with other libraries we use recently with the latest version, so make sure to download version 0.3.2 for now.
+
+`npm install micromodal@0.3.2 --save`
+
+We have a base set of styles to handle modal styles that you can customize as needed. Be sure to copy this snippet into your code (for example, in `assets/scss/components/_modals.scss`).
+
+[code snippet of modals]
+
+
+### Animations & Transitions
+
+#### [AOS](https://github.com/michalsnik/aos/tree/v2)
+
+[Demo here](https://michalsnik.github.io/aos/)
+
+We often use AOS as a “design to delight” feature and can be a nice effect when used tastefully/sparingly. 
+
+`npm install aos --save`
+
+Copy the contents of `node_modules/aos/dist/aos.css` into a new file, `assets/scss/vendor/_aos.scss` and import appropriately. 
+
+Unless told otherwise, we always set the global settings to disable this effect on mobile and to fire effects once:
+
+[js code snippet of AOS init]
+
+#### [jQuery Parallax Scroll](https://github.com/alumbo/jquery.parallax-scroll)
+
+For more subtle/fluid scroll-based animations, we use alumbo’s parallax scroll library. The Github documentation does not have an npm install command, so to include in your project, copy the contents of `js/jquery.parallax-scroll.js` from the Github link into a file under `assets/js` in your theme. Enqueue it before and list it as a dependency for your main js file:
+
+[code snippet of enqueues]
+
+#### [Parallax.js](https://pixelcog.github.io/parallax.js/)
+
+For general parallax effects, we prefer pixelcog’s parallax.js. 
+
+`npm install jquery-parallax.js --save`
