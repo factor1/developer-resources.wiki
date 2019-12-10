@@ -35,13 +35,14 @@ Let’s say this section appears once on our home template and as an option on o
 - Make sure to set this group to be inactive so that it doesn’t appear in random places and confuse the client
 - Create all fields necessary for this group. Be sure to include any requirements like the option to choose where the image sits
 
-[Screenshot of ACF Text/Image Split Group]
+![ACF Inactive Field Group](https://github.com/factor1/developer-resources/blob/master/ACF%20Standards/ACF-text-image-split-group.jpg)
 
 **2. Apply the section where needed in the admin via the ACF Clone Field**
 - It is highly recommended that you create the flexible content section group as its own cloneable ACF Group, in case multiple page templates/views end up needing it
 
-[Screenshot of clone on Home Template]
-[Screenshot of clone in flex content]
+![ACF Cloned Group on Home Template](https://github.com/factor1/developer-resources/blob/master/ACF%20Standards/ACF-text-image-split-home.jpg)
+
+![ACF Cloned Group on Flexible Content Section](https://github.com/factor1/developer-resources/blob/master/ACF%20Standards/ACF-text-image-split-flex.jpg)
 
 **3. Create the corresponding code block**
 
@@ -255,13 +256,15 @@ endif; ?>
 Wherever possible, we prefer to create ACF groups by template. While it’s possible to create a field group for only a section and set it to appear on a template or page, this increases confusion for both developers and clients and should be avoided as much as possible. [Kubra](https://kubra.com/wp-login.php), for example, is built this way:
 
 Bad:
-[Screenshot of ACF Field Groups]
-[Screenshot of admin result]
+![Kubra ACF Field Groups](https://github.com/factor1/developer-resources/blob/master/ACF%20Standards/kubra-admin-acf.jpg)
+
+![Kubra Admin Result](https://github.com/factor1/developer-resources/blob/master/ACF%20Standards/kubra-admin-home.jpg)
 
 Instead, Factor1 standards are to create field groups by template, and use tab fields to keep things organized (modularization also comes into play in this setup - see notes on modularization [above](#))
 
-[Screenshot of ACF Template Field Groups]
-[Screenshot of admin result]
+![ACF Template Field Groups](https://github.com/factor1/developer-resources/blob/master/ACF%20Standards/acf-template.jpg)
+
+![ACF Admin by Template](https://github.com/factor1/developer-resources/blob/master/ACF%20Standards/ct-admin-home.jpg)
 
 To see this in action, look at sites such as [CT Group](#) or [UPG](#).
 
@@ -287,25 +290,25 @@ Make sure these are organized in a way that makes sense to the client, have appr
 
 // Options pages
 if( function_exists('acf_add_options_page') ) {
-  acf_add_options_page(
-    array(
-      'page_title' => 'Site Options',
-      'icon_url' => 'dashicons-admin-tools',
-      'position' => 4,
-    )
-  );
-
-  acf_add_options_page(
-    array(
-      'page_title' => 'Case Studies Overview',
-      'icon_url' => 'dashicons-analytics',
-      'position' => 21,
-    )
-  );
+  acf_add_options_page( array(
+    'page_title' => 'Mega Menu',
+    'icon_url' => 'dashicons-menu',
+    'position' => 4,
+  ) );
+  acf_add_options_page( array(
+    'page_title' => 'Newsroom (Press Archive)',
+    'icon_url' => 'dashicons-megaphone',
+    'position' => 8,
+  ) );
+  acf_add_options_page( array(
+    'page_title' => 'Communities Archive View',
+    'icon_url' => 'dashicons-admin-multisite',
+    'position' => 21,
+  ) );
 } ?>
 ```
 
-[Screenshot of WP admin menu result]
+![ACF Options Pages](https://github.com/factor1/developer-resources/blob/master/ACF%20Standards/acf-options-result.jpg)
 
 
 
@@ -315,9 +318,11 @@ There are also some great add-on plugins for ACF that we can use on F1 sites. A 
 
 This plugin creates a dropdown menu of all the forms on the site, allowing clients to choose the form they want to display and saving us developers from making a code change every time they change their minds about which form to display.
 
-[Screenshot of plugin install]
-[Screenshot of ACF field group field]
-[Screenshot of admin result]
+![ACF Gravity Forms Plugin Install](https://github.com/factor1/developer-resources/blob/master/ACF%20Standards/acf-plugin-forms.jpg)
+
+![ACF Form Field](https://github.com/factor1/developer-resources/blob/master/ACF%20Standards/acf-form-field.jpg)
+
+![ACF Form Field Result](https://github.com/factor1/developer-resources/blob/master/ACF%20Standards/acf-form-result.jpg)
 
 ```
 <?php
@@ -355,7 +360,7 @@ $form = get_field('contact_form'); ?>
 
 At the time of this writing (12/2019), WP Multilang does not read/translate the ACF Link field. If you are working on a site that is using WP Multilang, create buttons and links the old F1 way instead to ensure proper translation.
 
-[Screenshot of cloneable Button group]
+![ACF Cloneable Button Group](https://github.com/factor1/developer-resources/blob/master/ACF%20Standards/acf-old-buttons.jpg)
 
 ```
 <?php // Button Fields
