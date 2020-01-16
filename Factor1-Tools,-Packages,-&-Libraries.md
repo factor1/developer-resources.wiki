@@ -37,7 +37,23 @@ We use Prelude as the starting point for every F1 site. The most current stable 
 4. Create SCSS partials under `assets/scss/components` for elements such as menu icons, nav styles, buttons, decorative elements, etc.
 5. Always delete unneeded files 
   - For example, if you have a blog view created (`index.php`) and a category, tag, or author view is the exact same (or close enough that a little conditional logic can handle small differences), delete `archive.php`
-[code snippet of index.php with conditional logic in place]
+```
+<?php // Index.php 
+
+$isCat = is_category(); 
+... 
+?>
+
+<section class="post-grid">
+  <div class="container">
+    <div class="row">
+      <?php if( $isCat ) : ?>
+        <!-- Stuff that only appears on category view here -->
+      <?php endif; ?>
+    </div>
+  </div>
+</section>
+```
   - Refer to the [WP template hierarchy](https://wphierarchy.com/) for help on which templates can be safely deleted
 
 ### [Ginger Grid](https://gingergrid.firebaseapp.com/)
