@@ -71,9 +71,120 @@ Factor1 does have 2 versions of the Nifty Nav menus available, but the first ver
 
 Until that bug is resolved, use the following snippets to create an easy menu system.
 
-[code snippet of menu icon and styles]
-[code snippet of menu block and styles]
-[code snippet of js]
+`<button class="menu-icon"><span></span></button>`
+
+```
+// SCSS Snippets
+body {
+  position: relative;
+  height: 100%;
+  overflow-x: hidden;
+  transition: transform .4s ease;
+
+  &:after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transition: all .4s ease;
+  }
+
+  &.locked {
+    overflow-y: hidden;
+  }
+
+  &.masked:after {
+    background: rgba(0, 0, 0, 0.9);
+    pointer-events: auto;
+    z-index: 9998;
+  }
+}
+
+/*------------------------------------------------------------------------------
+  Menu Icons and Buttons
+------------------------------------------------------------------------------*/
+.menu-icon {
+  // General styles
+  position: absolute; // adjust as needed
+  top: rem(30);
+  right: rem(15);
+  padding: rem(20) rem(10);
+  -webkit-appearance: none;
+  outline: none;
+  border: none;
+  z-index: 99999;
+
+  span {
+    position: relative;
+
+    &:before {
+      content: '';
+      position: absolute;
+      top: rem(-10);
+      left: 0;
+    }
+
+    &:after {
+      content: '';
+      position: absolute;
+      top: rem(10);
+      left: 0;
+    }
+  }
+
+  span,
+  span:before,
+  span:after {
+    display: block;
+    width: rem(25);
+    height: rem(3);
+    border-radius: rem(2);
+    background-color: rgba($white, .85); // insert color here
+    transform-origin: -4% center;
+    transition: all .4s ease;
+  }
+
+  &:active,
+  &:hover {
+    span,
+    span:before,
+    span:after {
+      background-color: rgba($white, 1); // insert color here
+    }
+  }
+
+  // Active styles
+  &.active {
+    span {
+      background-color: transparent;
+
+      &:before {
+        left: rem(5);
+        transform: rotate(45deg);
+      }
+
+      &:after {
+        left: rem(5);
+        transform: rotate(-45deg);
+      }
+    }
+  }
+}
+```
+
+```
+// Theme.js
+// Menu function
+$('.menu-icon').on('click', function() {
+  $('.menu-icon').toggleClass('active');
+
+  $('body').toggleClass('locked masked');
+  $('.nav--primary').fadeToggle(); // or slideToggle, or whatever is called for
+});
+```
 
 ### [Font Awesome](https://fontawesome.com/start)
 
