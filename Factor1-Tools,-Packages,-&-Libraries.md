@@ -190,11 +190,25 @@ $('.menu-icon').on('click', function() {
 
 For sites using Font Awesome, create a kit/project for the site in our Factor1 Font Awesome account (credentials in 1password) and apply the script in `inc/enqueues.php`:
 
-[code snippet of enqueues]
+```
+function prelude_theme_scripts() {
+  // Font Awesome
+  wp_enqueue_script('font-awesome', 'https://kit.fontawesome.com/f114da1312.js', array(), THEME_VERSION );
+  ...
+}
+```
 
 This script can sometimes interfere with page loading, so be sure to add the following snippet to add async and defer attributes to the script (a good place for this snippet would be `inc/tweaks.php`):
 
-[code snippet of async defer FA]
+```
+// Add async defer to font awesome script
+function add_async_attribute($tag, $handle) {
+  if ( 'font-awesome' !== $handle )
+    return $tag;
+  return str_replace( ' src', ' async="async" src', $tag );
+}
+add_filter('script_loader_tag', 'add_async_attribute', 10, 2);
+```
 
 ### General Fonts
 
@@ -204,7 +218,13 @@ For sites using Typekit, create a kit/project for the site in our developer Adob
 
 For sites using Google Fonts, add all fonts needed and copy the link into `inc/enqueues.php`.
 
-[code snippet of enqueues]
+```
+function prelude_theme_scripts() {
+  // Google fonts
+  wp_enqueue_style('google-fonts', 'https://fonts.googleapis.com/css?family=Raleway:300,400,500,600,700', array(), THEME_VERSION );
+  ...
+}
+```
 
 ### Sliders
 
