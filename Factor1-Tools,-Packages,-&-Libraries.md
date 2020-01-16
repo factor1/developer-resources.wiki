@@ -234,7 +234,14 @@ For sliders, we prefer Ken Wheeler’s [Slick Slider](http://kenwheeler.github.i
 
 When customizing slick settings, make sure to create a `_slick-settings.scss` file under `assets/scss/settings` and copy/paste the content from `node_modules/slick-carousel/slick/slick-theme.scss` into the file you created. (Don’t forget to import that file in your `theme.scss file`)
 
-[code snippet of theme.scss]
+```
+// Theme.scss
+...
+// Slick
+@import 'slick.scss';
+@import 'settings/slick-settings';
+...
+```
 
 ### Modals
 
