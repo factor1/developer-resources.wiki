@@ -359,7 +359,16 @@ Copy the contents of `node_modules/aos/dist/aos.css` into a new file, `assets/sc
 
 Unless told otherwise, we always set the global settings to disable this effect on mobile and to fire effects once:
 
-[js code snippet of AOS init]
+```
+// Theme.js
+// AOS
+AOS.init({
+  duration: 900, // adjust as needed
+  disable: 'mobile',
+  anchorPlacement: 'top-center',
+  once: true,
+});
+```
 
 #### [jQuery Parallax Scroll](https://github.com/alumbo/jquery.parallax-scroll)
 
