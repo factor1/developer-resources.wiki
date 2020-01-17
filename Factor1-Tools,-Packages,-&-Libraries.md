@@ -374,7 +374,15 @@ AOS.init({
 
 For more subtle/fluid scroll-based animations, we use alumbo’s parallax scroll library. The Github documentation does not have an npm install command, so to include in your project, copy the contents of `js/jquery.parallax-scroll.js` from the Github link into a file under `assets/js` in your theme. Enqueue it before and list it as a dependency for your main js file:
 
-[code snippet of enqueues]
+```
+function prelude_theme_scripts() {
+  ...
+  // JS
+  wp_enqueue_script('jquery-parallax', get_template_directory_uri() . '/assets/js/jquery.parallax-scroll.js', array('jquery'), THEME_VERSION, true );
+  wp_enqueue_script('prelude-js', get_template_directory_uri() . '/assets/js/theme.min.js', array('jquery', 'jquery-parallax'), THEME_VERSION, true );
+}
+add_action( 'wp_enqueue_scripts', 'prelude_theme_scripts' );
+```
 
 #### [Parallax.js](https://pixelcog.github.io/parallax.js/)
 
