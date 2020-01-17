@@ -395,3 +395,17 @@ For masonry layouts, we prefer either [Macy.js](http://macyjs.com/) or [Masonry]
 `npm install macy --save`
 
 `npm install masonry-layout --save`
+
+
+### Sticky Headers
+
+For clients who request sticky headers, we use [Headroom.js](https://wicky.nillia.ms/headroom.js/). This tool works by applying classes to the sticky element depending on scrolling behavior and position. Simply add styles based on those classes.
+
+`npm install headroom.js --save`
+
+
+### Waypoints 
+
+[Waypoints](http://imakewebthings.com/waypoints/) is a good general-purpose tool we use for handling events when users scroll to a certain point.
+
+`npm install waypoints --save`
