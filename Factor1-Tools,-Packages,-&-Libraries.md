@@ -31,9 +31,6 @@ We use Prelude as the starting point for every F1 site. The most current stable 
 3. Create a `parts` folder for template parts 
   a. Organize this folder into subfolders based on where the template parts are used
   b. Create a corresponding `assets/scss/parts` folder that mimics the parts folder for easy reference
-
-![Prelude File Tree](https://github.com/factor1/developer-resources/blob/master/F1%20Tools/file-tree.jpg)
-
 4. Create SCSS partials under `assets/scss/components` for elements such as menu icons, nav styles, buttons, decorative elements, etc.
 5. Always delete unneeded files 
   - For example, if you have a blog view created (`index.php`) and a category, tag, or author view is the exact same (or close enough that a little conditional logic can handle small differences), delete `archive.php`
