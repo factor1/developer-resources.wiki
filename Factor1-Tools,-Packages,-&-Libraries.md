@@ -386,3 +386,12 @@ add_action( 'wp_enqueue_scripts', 'prelude_theme_scripts' );
 For general parallax effects, we prefer pixelcog’s parallax.js. 
 
 `npm install jquery-parallax.js --save`
+
+
+### Masonry Layouts
+
+For masonry layouts, we prefer either [Macy.js](http://macyjs.com/) or [Masonry](https://masonry.desandro.com/).
+
+`npm install macy --save`
+
+`npm install masonry-layout --save`
