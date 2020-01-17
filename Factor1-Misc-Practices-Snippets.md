@@ -4,17 +4,166 @@ At Factor1 we use BEM naming conventions to handle class names wherever we can. 
 
 Read up on BEM [here](http://getbem.com/naming/).
 
-[code snippets]
+```
+<article class="blog-post">
+  <a href="<?php the_permalink(); ?>">
+    <div class="blog-post__img" style="background: url('<?php echo featuredURL('post_grid'); ?>') center/cover no-repeat"></div>
+
+    <div class="blog-post__title">
+      <h6><?php the_title(); ?></h6>
+    </div>
+  </a>
+</article>
+```
+
+```
+.blog-post {
+  flex-basis: 30% !important;
+  margin-top: 30%;
+  margin-bottom: rem(20);
+
+  a {
+    position: relative;
+    display: block;
+    height: 100%;
+    text-decoration: none;
+  }
+
+  &__img {
+    position: absolute;
+    bottom: 80%;
+    width: 100%;
+    padding-bottom: 100%;
+  }
+
+  &__title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 70%;
+    height: 100%;
+    margin: 0 auto;
+    padding: rem(15) rem(20);
+    box-shadow: 0 0 rem(5) rgba($black, 0.35);
+    background-color: $white;
+    z-index: 1;
+    transition: all .4s ease;
+  }
+}
+```
 
 
 ## Background Videos
 
 We do not use iframes as background videos, ever, due to issues they can cause. For background videos, use an ACF File field (be sure to restrict the file type to .mp4 files).
 
-[Screenshot of ACF]
+![Video ACF](https://github.com/factor1/developer-resources/blob/master/F1%20Snippets/acf-bg-video.jpg)
 
-[code snippets]
+```
+<?php
+/*
+ * Hero (global)
+ *
+ * Template part used on various templates/views
+ *
+ * @package F1 Project Name
+ * @author Factor1 Studios
+ * @since 0.0.1
+ */
 
+// Hero Custom Fields
+$img = wp_get_attachment_image_src(get_post_thumbnail_id(), 'hero');
+$videoToggle = get_field('hero_video_toggle');
+$video = get_field('hero_video');
+$headline = get_field('hero_headline');
+$align = get_field('hero_alignment'); // left or center ?>
+
+<section class="hero" style="background: url('<?php echo $img[0]; ?>') center/cover no-repeat">
+
+  <?php // Optional video
+  if( $videoToggle ) : ?>
+
+    <div class="hero--home__video sm-hide">
+      <video autoplay loop muted class="sm-hide">
+        <source src="<?php echo $video; ?>" type="video/mp4">
+      </video>
+    </div>
+
+  <?php endif; ?>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-<?php echo $align; ?>">
+        <h1><?php echo $headline; ?></h1>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+```
+/*
+ * Hero (global)
+ *
+ * Template part used on various templates/views
+ *
+ * @package F1 Project Name
+ * @author Factor1 Studios
+ * @since 0.0.1
+ */
+
+.hero {
+  position: relative;
+  @include iPhoneX;
+  overflow: hidden;
+
+  // Optional video
+  &__video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translateX(-50%) translateY(-50%);
+  }
+
+  .container {
+    padding: rem(270) 0 rem(105);
+  }
+
+  &:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, .9), rgba(0, 0, 0, 0) 35%);
+  }
+}
+
+.touch .hero__video,
+.touch .hero__video video {
+  display: none;
+}
+
+// Media Queries
+@media screen and (max-width: $small-breakpoint) {
+  .hero .container {
+    padding: rem(200) 0 rem(70);
+  }
+}
+```
 
 ## Custom admins 
 
@@ -22,20 +171,118 @@ We include a customized admin for every site we build. It doesn’t have to be a
 
 Below is a snippet that you can customize as needed. This snippet we generally include in `inc/tweaks.php`:
 
-[code snippet]
+```
+// Customize Wordpress Admin
+// add login logo
+function custom_loginlogo() {
+  echo '<style type="text/css">
+    .login {
+      background: #07223a;
+      background: linear-gradient(to right, #07223a, #1679af, #1679af, #07223a);
+    }
+    .login .message,
+    .login #login_error {
+      margin-top: 30px;
+      border-color: #e9b730;
+    }
+    .login p a {
+      color: #fff !important;
+      transition: all .4s ease;
+    }
+    .login p a:hover {
+      color: #e9b730 !important;
+    }
+    .login input[type="text"]:active,
+    .login input[type="text"]:focus,
+    .login input[type="password"]:active,
+    .login input[type="password"]:focus,
+    input[type=text]:focus,
+    input[type=search]:focus,
+    input[type=radio]:focus,
+    input[type=tel]:focus,
+    input[type=time]:focus,
+    input[type=url]:focus,
+    input[type=week]:focus,
+    input[type=password]:focus,
+    input[type=checkbox]:focus,
+    input[type=color]:focus,
+    input[type=date]:focus,
+    input[type=datetime]:focus,
+    input[type=datetime-local]:focus,
+    input[type=email]:focus,
+    input[type=month]:focus,
+    input[type=number]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #1679af;
+    }
+    .login input[type="submit"] {
+      background-color: #1679af;
+      border-color: #1679af;
+      box-shadow: 0 1px 0 #1679af;
+      text-shadow: none;
+    }
+    .login input[type="submit"]:hover {
+      background-color: #1679af;
+    }
+    h1 a {
+      height: 100% !important;
+      width:100% !important;
+      background-image: url(' . get_template_directory_uri() . '/assets/img/logo.svg) !important;
+      background-postion-x: center !important;
+      background-size:contain !important;
+      margin-bottom:10px !important;
+    }
+    h1 {
+      width: 320px !important;
+      Height: 120px !important
+    }
+  </style>';
+}
+add_action('login_head', 'custom_loginlogo');
+
+// add custom footer text
+function modify_footer_admin () {
+  echo 'Created by <a href="https://factor1studios.com">factor1</a>. ';
+  echo 'Powered by<a href="https://WordPress.org">WordPress</a>.';
+}
+add_filter('admin_footer_text', 'modify_footer_admin');
+```
 
 
 ## WYSIWYG Typography Classes 
 
-For sites that have some custom typography classes, it’s a good idea to add them as options in the WYSIWYG editors. You can even add Prelude’s `flex-video` class as an option.
+For sites that have some custom typography classes, it’s a good idea to add them as options in the WYSIWYG editors.
 
-`inc/tweaks.php` is a good home for this snippet.
+It’s also a good idea to include a stylesheet to handle the classes’ appearance in the WYSIWYG editors. You don’t need to load the fonts necessarily, and we avoid using white as a text color in the editors, but some visual indication is helpful for clients.
 
-[code snippet]
+`inc/tweaks.php` is a good home for these snippets.
 
-It’s also a good idea to include a stylesheet to handle the classes’ appearance in the WYSIWYG editors. You don’t need to load the fonts necessarily, and we avoid using white as a text color in the editors, but some visual indication is helpful for clients:
+```
+// Add custom classes to WYSIWYGs
+function custom_wysiwyg_options( $init_array ) {
+  $style_formats = array(
+    array(
+      'title' => 'Support',
+      'block' => 'h3',
+      'classes' => 'support',
+      'wrapper' => false,
+    ),
+  );
 
-[code snippet]
+  // Insert the array, JSON ENCODED, into 'style_formats'
+  $init_array['style_formats_merge'] = true;
+  $init_array['style_formats'] = wp_json_encode( $style_formats );
+  return $init_array;
+}
+// add_filter( 'tiny_mce_before_init', 'custom_wysiwyg_options' );
+
+// Add editor styles from custom wysiwyg options
+function custom_editor_styles() {
+  add_editor_style('/assets/css/editor-styles.min.css');
+}
+// add_action('init', 'custom_editor_styles');
+```
 
 
 ## iPhoneX Styles
@@ -44,22 +291,102 @@ We have developed a streamlined set of snippets to handle the notch with iPhone 
 
 Enable in `header.php`:
 
-[header snippet]
+`<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`
 
 Add this snippet as a mixin in `assets/scss/mixins/_sugar.scss`
 
-[mixin snippet]
+```
+// iPhoneX
+@mixin iPhoneX() {
+  padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+```
 
 To use this, make sure there is a containing element around `.container` elements. This outer element will hold any section background images, colors, etc. and gets the mixin applied to it, which will stretch those to the edges of the screen.
 
-[code snippets]
+```
+<?php
+/*
+ * Hero (global)
+ *
+ * Template part used on various templates/views
+ *
+ * @package F1 Project Name
+ * @author Factor1 Studios
+ * @since 0.0.1
+ */
 
-[Browserstack screenshot]
+// Hero Custom Fields
+$img = wp_get_attachment_image_src(get_post_thumbnail_id(), 'hero');
+$headline = get_field('hero_headline'); ?>
+
+<section class="hero" style="background: url('<?php echo $img[0]; ?>') center/cover no-repeat">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <h1><?php echo $headline; ?></h1>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+```
+/*
+ * Hero (home)
+ *
+ * Template part used on the home template
+ *
+ * @package F1 Project Name
+ * @author Factor1 Studios
+ * @since 0.0.1
+ */
+
+.hero--home {
+  position: relative;
+  @include iPhoneX;
+  overflow: hidden;
+
+  .container {
+    padding: rem(270) 0 rem(250);
+    z-index: 1;
+  }
+
+  &:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, .9), rgba(0, 0, 0, 0) 35%);
+  }
+}
+
+// Media Queries
+@media screen and (max-width: $small-breakpoint) {
+  .hero--home .container {
+    padding: rem(170) 0 rem(210);
+  }
+}
+```
 
 
 ## Footer Site Credit
 
 Unless told otherwise, always include “Site by factor1” in the footer.
 
-[code snippets]
+`<p>Site by <a href="https://factor1studios.com" class="factor1">factor1</a></p>`
+
+```
+.factor1 {
+  font: 700 rem(14)/1 'Helvetica', sans-serif;
+  letter-spacing: -.1em;
+  color: $white;
+
+  &:hover {
+    color: $buff;
+  }
+}
+```
 
