@@ -1,4 +1,4 @@
-[Insert link to Local blueprint]
+https://github.com/factor1/developer-resources/tree/master/F1%20Small%20Site%20Blueprint
 
 ## How to Import a Blueprint in Local
 
