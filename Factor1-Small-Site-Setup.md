@@ -1,4 +1,6 @@
-https://github.com/factor1/developer-resources/tree/master/F1%20Small%20Site%20Blueprint
+Link to blueprint zip: https://github.com/factor1/developer-resources/tree/master/F1%20Small%20Site%20Blueprint
+
+Link to demo theme: https://github.com/factor1/f1-demo-theme
 
 ## How to Import a Blueprint in Local
 
