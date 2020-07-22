@@ -20,11 +20,66 @@ At Factor1 we have some requirements for every site we build to ensure consisten
 
 ### [Prelude (Our WP starter theme)](http://prelude.factor1.org/getting-started)
 
-We use Prelude as the starting point for every F1 site. The most current stable version is 4.2.5 and should be used until otherwise noted. (A new version of Prelude is currently in progress courtesy of Eric Stout, but this release is not yet ready for production sites.)
+We use Prelude as the starting point for every F1 site. 
 
-`npm install prelude-wp@4.2.5 --save`
+`npx prelude-wp theme-name`
 
-#### Tips for working with Prelude 4.2.5 files
+#### Task manager switch 
+
+We are currently on Prelude 6, which replaces Prelude 4’s `gulp` tasks with `yarn` tasks. Here are a few examples of the changes:
+
+| Common Tasks           | Prelude 4      | Prelude 6         |
+|------------------------|----------------|-------------------|
+| Install theme packages | `npm install`  | `yarn`            |
+| Compile styles         | `gulp styles`  | `yarn build-scss` |
+| Compile scripts        | `gulp scripts` | `yarn build-js`   |
+| Run browser sync       | `gulp`         | `yarn start`      |
+
+
+#### Checklist of updates 
+
+Currently, there are some fixes not included by default in the official release of Prelude 6, so make sure to get these changes in place prior to working on the theme dev.
+
+1. In `package.json`:
+
+On the `build-js` and `build-scss` tasks (lines 6 & 7): Make sure the output directory is updated (after the `--public-url` flag). Also remove the extra / from the `build-js` task
+
+```
+// Old:
+
+"build-js": "parcel build ./assets/js//theme.js --out-dir ./dist/ --no-content-hash --log-level 4 --public-url ./dist/",	    
+"build-scss": "parcel build ./assets/scss/theme.scss --out-dir ./dist/ --no-content-hash --log-level 4 --public-url ./dist/",
+
+// New: 
+
+"build-js": "parcel build ./assets/js/theme.js --out-dir ./dist/ --no-content-hash --log-level 4 --public-url ./ --no-cache",
+"build-scss": "parcel build ./assets/scss/theme.scss --out-dir ./dist/ --no-content-hash --log-level 4 --public-url ./ --no-cache",
+```
+
+On the `watch-js` and `watch-scss` tasks (lines 15 & 16): Make sure the output directory is updated (after the `--public-url` flag). Also remove the extra / from the `watch-js` task
+
+```
+// Old: 
+
+"watch-js": "parcel watch ./assets/js//theme.js --out-dir ./dist --log-level 4 --public-url ./dist/",	   
+"watch-scss": "parcel watch ./assets/scss/theme.scss --out-dir ./dist --log-level 4 --public-url ./dist/"
+
+// New:
+
+"watch-js": "parcel watch ./assets/js/theme.js --out-dir ./dist --log-level 4 --public-url ./ --no-hmr --no-cache",
+"watch-scss": "parcel watch ./assets/scss/theme.scss --out-dir ./dist --log-level 4 --public-url ./ --no-hmr --no-cache"
+```
+
+2. In `header.php` just after the opening `body` tag, make sure the following snippet is included:
+
+```
+<?php if ( function_exists( 'wp_body_open' ) ) {
+   wp_body_open();
+ } ?>
+```
+
+
+#### Tips for working with Prelude files
 
 1. Store all color and font variables under `assets/scss/settings/_variables.scss` for easy reference/updates
 2. Create a `templates` folder for custom templates (such as home, about, etc.)
