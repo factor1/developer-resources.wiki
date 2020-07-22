@@ -250,6 +250,46 @@ add_filter('admin_footer_text', 'modify_footer_admin');
 ```
 
 
+## Add Custom Colors to WYSIWYGs
+
+This function will add the theme's colors to WYSIWYG editors for easy text editing. Add this function to `inc/tweaks.php`:
+
+```
+// Add custom colors to wysiwygs
+  function custom_editor_colors($init) {
+    $custom_colors = '
+        "DBDBDB", "Light Gray",
+        "FFFFFF", "White",
+        // ... add rest of theme colors here
+    ';
+
+    // build colour grid default+custom colors
+    $init['textcolor_map'] = '['.$custom_colors.']';
+
+    // change the number of rows in the grid if the number of colors changes
+    // 8 swatches per row
+    $init['textcolor_rows'] = 1;
+
+    return $init;
+  }
+  add_filter('tiny_mce_before_init', 'custom_editor_colors');
+```
+
+**Important!** Do not forget to client-proof this functionality and safeguard how white/light text appears in WYSYWYG editors:
+
+In `dist/editor-styles.css`:
+
+```
+/* Do not change this! This ensures that white text remains visible in admin WYSIWYG editors */
+span[style*="color: #ffffff"],
+span[style*="color: #ffffff;"],
+span[style*="color: #f5f5f5"],
+span[style*="color: #f5f5f5;"] {
+  color: #dbdbdb !important;
+}
+```
+
+
 ## WYSIWYG Typography Classes 
 
 For sites that have some custom typography classes, it’s a good idea to add them as options in the WYSIWYG editors.
@@ -282,6 +322,49 @@ function custom_editor_styles() {
   add_editor_style('/assets/css/editor-styles.min.css');
 }
 // add_action('init', 'custom_editor_styles');
+```
+
+
+## Add async defer to Font Awesome script 
+
+Add this in `inc/tweaks.php`:
+
+```
+// Add async defer to font awesome script
+function add_async_attribute($tag, $handle) {
+  if ( 'font-awesome' !== $handle )
+    return $tag;
+    return str_replace( ' src', ' async="async" src', $tag );
+}
+add_filter('script_loader_tag', 'add_async_attribute', 10, 2);
+```
+
+
+## Display page templates in admin 
+
+Add the following snippet to `inc/tweaks.php`. It will add a column to the pages list view in the WP admin showing what template is used on each page: 
+
+```
+// Display page templates in admin
+add_filter( 'manage_pages_columns', 'page_column_views' );
+add_action( 'manage_pages_custom_column', 'page_custom_column_views', 5, 2 );
+function page_column_views( $defaults ) {
+  $defaults['page-layout'] = __('Template');
+  return $defaults;
+}
+function page_custom_column_views( $column_name, $id ) {
+  if ( $column_name === 'page-layout' ) {
+    $set_template = get_post_meta( get_the_ID(), '_wp_page_template', true );
+    if ( $set_template == 'default' ) {
+     echo 'Default';
+    }
+    $templates = get_page_templates();
+    ksort( $templates );
+    foreach ( array_keys( $templates ) as $template ) :
+      if ( $set_template == $templates[$template] ) echo $template;
+    endforeach;
+  }
+}
 ```
 
 
