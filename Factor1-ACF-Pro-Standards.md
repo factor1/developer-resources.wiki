@@ -15,6 +15,17 @@ if(wp_get_current_user()->user_login !== $us->user_login) :
   add_filter('acf/settings/show_admin', '__return_false');
 endif;
 ```
+Also make sure to include the following snippets (in `inc/tweaks.php`) to prevent clients from doing any Sneaky Pete things like adding styles that conflict with ours/cause issues: 
+```
+// Remove additional css option from customizer
+function prefix_remove_css_section( $wp_customize ) {
+  $wp_customize->remove_section( 'custom_css' );
+}
+add_action( 'customize_register', 'prefix_remove_css_section', 15 );
+
+// Remove theme/plugin editors from admin
+define( 'DISALLOW_FILE_EDIT', true );
+```
 
 
 
