@@ -55,7 +55,7 @@ Here is a brief list of files that will likely need changes for your theme
 
 - `assets/scss` - make any needed changes to the following files
 	- `settings/_variables.scss`
-	- `global/_typography.scss`
+	- `globals/_typography.scss`
 	- `mixins/_sugar.scss` (a buttons mixin lives here)
 	- `components/_nav.scss`
 	- `components/_social-menu.scss`
@@ -70,7 +70,7 @@ Here is a brief list of files that will likely need changes for your theme
 	- Update the `custom_loginlogo` function
 
 - `dist/editor-styles.css`
-	- Add the CSS styles for the site typography here (use `assets/scss/global/_typography.scss` as a reference)
+	- Add the CSS styles for the site typography here (use `assets/scss/globals/_typography.scss` as a reference)
 
 - `assets/scss/parts/**`
 	- Make any color/padding/misc style changes as needed
