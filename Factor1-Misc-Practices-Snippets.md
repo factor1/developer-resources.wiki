@@ -368,6 +368,50 @@ function page_custom_column_views( $column_name, $id ) {
 ```
 
 
+## Display featured images in admin
+
+First, add an admin thumbnail size in `inc/thumbnails.php`:
+
+```
+if( function_exists('prelude_features') ){
+  // Use add_image_size below to add additional thumbnail sizes
+  add_image_size( 'admin_thumb', 75, 75, array('center', 'center') );
+  ...
+}
+```
+
+Then, add the following snippet to `inc/tweaks.php`. It will add a column to the posts list view in the WP admin their featured images (this can also be adapted to add to page views and other CPTs): 
+
+```
+// Display featured images in admin list
+// Add the posts and pages columns filter. They both use the same function.
+add_filter('manage_posts_columns', 'add_post_admin_thumbnail_column', 2);
+
+// Add the column
+function add_post_admin_thumbnail_column($columns) {
+  $columns['admin_thumb'] = __('Featured Image');
+  return $columns;
+}
+
+// Manage Post and Page Admin Panel Columns
+add_action('manage_posts_custom_column', 'show_post_thumbnail_column', 5, 2);
+// add_action('manage_pages_custom_column', 'show_post_thumbnail_column', 5, 2); // Uncomment this to show page featured images
+
+// Get featured-thumbnail size post thumbnail and display it
+function show_post_thumbnail_column($columns, $id) {
+  switch($columns){
+    case 'admin_thumb':
+    if( function_exists('the_post_thumbnail') ) {
+      echo the_post_thumbnail( 'admin_thumb' );
+    }
+    else
+      echo 'hmm… your theme doesn\'t support featured image…';
+    break;
+  }
+}
+```
+
+
 ## iPhoneX Styles
 
 We have developed a streamlined set of snippets to handle the notch with iPhone X phones, based on this article from [CSS Tricks](https://css-tricks.com/the-notch-and-css/).
