@@ -112,7 +112,7 @@ $isCat = is_category();
 
 We use Ginger Grid as our grid system of choice on every site in lieu of Foundation or Bootstrap. It’s much more lightweight and has been thoroughly tested.
 
-`npm install ginger-grid --save`
+`yarn add ginger-grid`
 
 
 ## Recommendations
@@ -282,7 +282,7 @@ function prelude_theme_scripts() {
 
 For sliders, we prefer Ken Wheeler’s [Slick Slider](http://kenwheeler.github.io/slick/). 
 
-`npm install slick-carousel --save`
+`yarn add slick-carousel`
 
 When customizing slick settings, make sure to create a `_slick-settings.scss` file under `assets/scss/settings` and copy/paste the content from `node_modules/slick-carousel/slick/slick-theme.scss` into the file you created. (Don’t forget to import that file in your `theme.scss file`)
 
@@ -301,7 +301,7 @@ For modals, the library we use is [Micromodal](https://micromodal.now.sh/).
 
 ** We have been running into conflicts with other libraries we use recently with the latest version, so make sure to download version 0.3.2 for now.
 
-`npm install micromodal@0.3.2 --save`
+`yarn add micromodal@0.3.2`
 
 We have a base set of styles to handle modal styles that you can customize as needed. Be sure to copy this snippet into your code (for example, in `assets/scss/components/_modals.scss`).
 
@@ -405,7 +405,7 @@ We have a base set of styles to handle modal styles that you can customize as ne
 
 We often use AOS as a “design to delight” feature and can be a nice effect when used tastefully/sparingly. 
 
-`npm install aos --save`
+`yarn add aos`
 
 Copy the contents of `node_modules/aos/dist/aos.css` into a new file, `assets/scss/vendor/_aos.scss` and import appropriately. 
 
@@ -440,27 +440,27 @@ add_action( 'wp_enqueue_scripts', 'prelude_theme_scripts' );
 
 For general parallax effects, we prefer pixelcog’s parallax.js. 
 
-`npm install jquery-parallax.js --save`
+`yarn add jquery-parallax.js`
 
 
 ### Masonry Layouts
 
 For masonry layouts, we prefer either [Macy.js](http://macyjs.com/) or [Masonry](https://masonry.desandro.com/).
 
-`npm install macy --save`
+`yarn add macy`
 
-`npm install masonry-layout --save`
+`yarn add masonry-layout`
 
 
 ### Sticky Headers
 
 For clients who request sticky headers, we use [Headroom.js](https://wicky.nillia.ms/headroom.js/). This tool works by applying classes to the sticky element depending on scrolling behavior and position. Simply add styles based on those classes.
 
-`npm install headroom.js --save`
+`yarn add headroom.js`
 
 
 ### Waypoints 
 
 [Waypoints](http://imakewebthings.com/waypoints/) is a good general-purpose tool we use for handling events when users scroll to a certain point.
 
-`npm install waypoints --save`
+`yarn add waypoints`
