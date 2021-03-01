@@ -78,6 +78,16 @@ On the `watch-js` and `watch-scss` tasks (lines 15 & 16): Make sure the output d
  } ?>
 ```
 
+3. On line 10 of the `defer_parsing_of_js` function in `inc/enqueues.php`, make sure to include the following fix (very important in WP versions >= 5.6)
+
+```
+// Old 
+if ( strpos( $url, 'jquery.js' ) ) return $url;
+
+// New 
+if ( strpos( $url, 'jquery.js' ) || strpos( $url, 'jquery.min.js' ) ) return $url;
+```
+
 
 #### Tips for working with Prelude files
 
