@@ -1,13 +1,13 @@
 Link to blueprint zip: https://github.com/factor1/developer-resources/tree/master/F1%20Small%20Site%20Blueprint
 
-(f1-small-site-1.01.zip is the most current version)
+(f1-small-site-1.03.zip is the most current version)
 
 Link to demo theme: https://github.com/factor1/f1-demo-theme
 
 ## How to Import a Blueprint in Local
 
 1. Under your Mac's Finder menu, go to Go > Go to Folder
-2. Enter `~/Library/Application Support/Local by Flywheel` in the field
+2. Enter `~/Library/Application Support/Local` in the field
 3. Put the .zip folder in the blueprints subfolder
 
 The blueprint should now be an option when creating a new site in Local
