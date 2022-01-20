@@ -16,7 +16,7 @@ At Factor1 we have some requirements for every site we build to ensure consisten
 - Smush Pro
 - WP Migrate DB Pro
 - WPMU Dev Dashboard
-- Yoast
+- AIOSEO
 
 ### [Prelude (Our WP starter theme)](http://prelude.factor1.org/getting-started)
 
