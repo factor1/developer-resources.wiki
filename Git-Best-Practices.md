@@ -15,6 +15,8 @@ error_log
 
 You should add any files or folders that should be ignored here as well. 
 
+***Note:** In the interest of saving space, we never include the `node_modules` directory on servers, especially since we compile styles & scripts locally with Prelude `package.json` tasks.
+
 ## Commits 
 A commit message should be clear and descriptive of what changed in your code. An example of a poor commit would be:
 
