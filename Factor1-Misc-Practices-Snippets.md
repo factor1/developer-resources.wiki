@@ -340,6 +340,17 @@ add_filter('script_loader_tag', 'add_async_attribute', 10, 2);
 ```
 
 
+## Enqueuing Google Fonts (with Google's new syntax)
+Due to some changes in the url structure for Google fonts, enqueuing more than one family can cause some fonts to drop. 
+
+To avoid this issue, make sure to pass an empty array for dependencies and set the version to `null` in the `enqueue` function.
+
+```
+// inc/enqueues.php
+wp_enqueue_style('google-fonts', 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700;1,800&display=swap', array(), null);
+```
+
+
 ## Display page templates in admin 
 
 Add the following snippet to `inc/tweaks.php`. It will add a column to the pages list view in the WP admin showing what template is used on each page: 
