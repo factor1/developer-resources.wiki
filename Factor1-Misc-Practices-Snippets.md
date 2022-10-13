@@ -422,6 +422,23 @@ function show_post_thumbnail_column($columns, $id) {
 }
 ```
 
+## Remove Additional CSS option/Theme & Plugin Editors from the Admin
+
+We can only guarantee our own, QA-tested code. So to prevent clients from adding anything that causes issues or conflicts, we disable the Additional CSS option from the WordPress Customizer as well as the Theme and Plugin file editors. 
+
+Add these snippets to `inc/tweaks.php`:
+
+```
+// Remove additional css option from customizer
+function prefix_remove_css_section( $wp_customize ) {
+  $wp_customize->remove_section( 'custom_css' );
+}
+add_action( 'customize_register', 'prefix_remove_css_section', 15 );
+
+// Remove theme/plugin editors from admin
+define( 'DISALLOW_FILE_EDIT', true );
+```
+
 
 ## iPhoneX Styles
 
