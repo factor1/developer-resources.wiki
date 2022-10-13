@@ -29,6 +29,27 @@ define( 'DISALLOW_FILE_EDIT', true );
 
 
 
+## Flexible Page Sections 
+
+Many of our themes feature a flexible template that uses the ACF Flexible Content field. 
+
+For long pages, it can be difficult to find a particular section in a long list of sections, even when collapsed. So to that end, include the following snippets that allow users to add a label on the field:
+
+```
+// Add ACF Flexible Content section titles 
+function my_acf_fields_flexible_content_layout_title( $title, $field, $layout, $i ) {
+  // load text sub field
+  if( $text = get_sub_field('section_title') ) {
+    $title .= ': <b>' . esc_html($text) . '</b>';
+  }
+  return $title;
+}
+add_filter('acf/fields/flexible_content/layout_title/name=page_sections', 'my_acf_fields_flexible_content_layout_title', 10, 4);
+```
+
+Note that the flexible content field in this example is named `page_sections` and that there needs to be a plain text field in each layout group called `section_title` for this snippet to work appropriately.
+
+
 ## Modularization
 
 At Factor1 we design sites with reusable components/modularization in mind. This saves us a lot of time in the long run as it is easier to build a section once and apply it where needed. The ACF Clone field is our best friend in making this possible.
