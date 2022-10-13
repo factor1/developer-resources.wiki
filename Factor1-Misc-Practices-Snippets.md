@@ -555,5 +555,24 @@ function slugify($str, $delimiter = '-'){
   $slug = strtolower(trim(preg_replace('/[\s-]+/', $delimiter, preg_replace('/[^A-Za-z0-9-]+/', $delimiter, preg_replace('/[&]/', 'and', preg_replace('/[\']/', '', iconv('UTF-8', 'ASCII//TRANSLIT', $str))))), $delimiter));
   return $slug;
 }
+
+// Custom Excerpt Length
+function custom_excerpt_length( $length ) {
+  return 20;
+}
+add_filter( 'excerpt_length', 'custom_excerpt_length', 999 );
+
+// Adjust queries
+function adjust_queries($query) {
+  // Blog 
+  if( !is_admin() && (is_home() || is_category() || is_tag() || is_search() ) && $query->is_main_query() ) {
+    $featured = get_field('blog_featured_post', get_option('page_for_posts'))->ID;
+
+    if( $featured ) {
+      $query->set('post__not_in', array($featured));
+    }
+  }
+}
+add_action('pre_get_posts', 'adjust_queries');
 ```
 
