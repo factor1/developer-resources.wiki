@@ -545,3 +545,15 @@ Unless told otherwise, always include “Site by factor1” in the footer.
 }
 ```
 
+## MISC PHP Functions 
+
+Here's some other common functions to add in as needed.
+
+```
+// Slugify strings
+function slugify($str, $delimiter = '-'){
+  $slug = strtolower(trim(preg_replace('/[\s-]+/', $delimiter, preg_replace('/[^A-Za-z0-9-]+/', $delimiter, preg_replace('/[&]/', 'and', preg_replace('/[\']/', '', iconv('UTF-8', 'ASCII//TRANSLIT', $str))))), $delimiter));
+  return $slug;
+}
+```
+
