@@ -73,9 +73,41 @@ Here is a brief list of files that will likely need changes for your theme
 
 - `dist/editor-styles.css`
 	- Add the CSS styles for the site typography here (use `assets/scss/globals/_typography.scss` as a reference)
+        - ** Note that in version 2.0, this step is no longer required. See [Version 2.0 New Features](https://github.com/factor1/developer-resources/wiki/Factor1-Small-Site-Setup/_edit#version-20-new-features) for details
 
 - `assets/scss/parts/**`
 	- Make any color/padding/misc style changes as needed
 
 - `header.php `
 	- Add a theme color to the meta theme color (line 12)
+
+
+
+## Version 2.0 New Features 
+In addition to the latest versions of WP & our regular plugins (as of 12/2022), version 2 comes with several new features & changes to the existing ACF groups. (A [new ACF zip](https://github.com/factor1/f1-demo-theme/blob/master/demo-theme-acf.json.zip) has also been included in the demo theme.)
+
+### Buttons 
+
+#### 1 source of truth
+Buttons are now controlled via 1 ACF group in the admin (the inactive, cloneable `Buttons` group) and via 1 component file in our [demo theme](https://github.com/factor1/f1-demo-theme), under `components/buttons.php`.  
+
+#### Button preview windows
+Within the button repeater group, you'll see a `Button Preview` ACF message field. Our theme appends a preview window to this field that displays what a button will look like on the front end for our users. 
+
+This preview window will inherit the button styles [you set on the front end](https://github.com/factor1/developer-resources/wiki/Factor1-Small-Site-Setup/_edit#styling-updates) (make sure to align these with the classes set in the `Button Color` sub-field in the repeater). 
+
+### Background images (hero & banner)
+Background images are now also a cloneable ACF group, and by default are used within the Hero & Banner sections. 
+
+There are options to select the thumbnail size (add options from your theme as needed) as well as percent-based horizontal and vertical alignment of the background image.
+
+### Background color swatches (update acf)
+There is now a cloneable `Background Colors` ACF group, which is cloned into sections like the Centered Text Block and to which you can add in theme colors as needed. 
+
+In lieu of installing the ACF color swatches plugin, our theme now automatically appends color swatches to that list. 
+
+### Available Shortcodes
+Our theme now includes 3 shortcodes by default: `[name]`, `[social_links]`, and `[social_share_links]`. Details as to options for these and how they work can be found under the `Shortcodes` tab in `Site Options`.
+
+### Automated admin styles
+Our theme now [automatically pulls various styles](https://github.com/factor1/f1-demo-theme/blob/master/assets/scss/admin-styles.scss) into the admin, so there is no longer a need to manually create an `editor-styles.css` file. 
