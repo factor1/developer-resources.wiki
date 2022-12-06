@@ -96,7 +96,7 @@ Buttons are now controlled via 1 ACF group in the admin (the inactive, cloneable
 #### Button preview windows
 Within the button repeater group, you'll see a `Button Preview` ACF message field. Our theme appends a preview window to this field that displays what a button will look like on the front end for our users. 
 
-This preview window will inherit the button styles [you set on the front end](https://github.com/factor1/developer-resources/wiki/Factor1-Small-Site-Setup/_edit#styling-updates) (make sure to align these with the classes set in the `Button Color` sub-field in the repeater). 
+This preview window will inherit the button styles [you set on the front end](https://github.com/factor1/developer-resources/wiki/Factor1-Small-Site-Setup#styling-updates) (make sure to align these with the classes set in the `Button Color` sub-field in the repeater). 
 
 ### Background images (hero & banner)
 Background images are now also a cloneable ACF group, and by default are used within the Hero & Banner sections. 
