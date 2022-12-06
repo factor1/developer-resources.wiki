@@ -73,7 +73,7 @@ Here is a brief list of files that will likely need changes for your theme
 
 - `dist/editor-styles.css`
 	- Add the CSS styles for the site typography here (use `assets/scss/globals/_typography.scss` as a reference)
-        - ** Note that in version 2.0, this step is no longer required. See [Version 2.0 New Features](https://github.com/factor1/developer-resources/wiki/Factor1-Small-Site-Setup/_edit#version-20-new-features) for details
+        - ** Note that in version 2.0, this step is no longer required. See [Version 2.0 New Features](https://github.com/factor1/developer-resources/wiki/Factor1-Small-Site-Setup#version-20-new-features) for details
 
 - `assets/scss/parts/**`
 	- Make any color/padding/misc style changes as needed
