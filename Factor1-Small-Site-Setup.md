@@ -86,7 +86,7 @@ Here is a brief list of files that will likely need changes for your theme
 ## Version 2.0 New Features 
 In addition to the latest versions of WP & our regular plugins (as of 12/2022), version 2 comes with several new features & changes to the existing ACF groups. (A [new ACF zip](https://github.com/factor1/f1-demo-theme/blob/master/demo-theme-acf.json.zip) has also been included in the demo theme.)
 
-See [How to Import a Blueprint](https://github.com/factor1/developer-resources/wiki/Factor1-Small-Site-Setup#how-to-import-a-blueprint-in-local) above for directions on importing [this blueprint](https://github.com/factor1/developer-resources/blob/master/F1%20Small%20Site%20Blueprint/f1-small-site-2.0.zip).
+See [How to Import a Blueprint](https://github.com/factor1/developer-resources/wiki/Factor1-Small-Site-Setup#how-to-import-a-blueprint-in-local) above for directions on importing [this blueprint](https://github.com/factor1/developer-resources/blob/master/F1%20Small%20Site%20Blueprint/f1-small-site-2.01.zip).
 
 ### Buttons 
 
