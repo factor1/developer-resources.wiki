@@ -84,7 +84,7 @@ Here is a brief list of files that will likely need changes for your theme
 
 
 ## Version 2.0 New Features 
-In addition to the latest versions of WP & our regular plugins (as of 12/2022), version 2 comes with several new features & changes to the existing ACF groups. (A [new ACF zip](https://github.com/factor1/f1-demo-theme/blob/master/demo-theme-acf.json.zip) has also been included in the demo theme.)
+In addition to the latest versions of WP & our regular plugins (as of 3/2023), version 2 comes with several new features & changes to the existing ACF groups. (A [new ACF zip](https://github.com/factor1/f1-demo-theme/blob/master/demo-theme-acf.json.zip) has also been included in the demo theme.)
 
 See [How to Import a Blueprint](https://github.com/factor1/developer-resources/wiki/Factor1-Small-Site-Setup#how-to-import-a-blueprint-in-local) above for directions on importing [this blueprint](https://github.com/factor1/developer-resources/blob/master/F1%20Small%20Site%20Blueprint/f1-small-site-2.01.zip).
 
@@ -101,7 +101,7 @@ This preview window will inherit the button styles [you set on the front end](ht
 ### Background images (hero & banner)
 Background images are now also a cloneable ACF group, and by default are used within the Hero & Banner sections. 
 
-There are options to select the thumbnail size (add options from your theme as needed) as well as percent-based horizontal and vertical alignment of the background image.
+There are options to select the thumbnail size (add options from your theme as needed) as well as percent-based horizontal and vertical alignment of the background image. There is also an option to include an overlay on the image.
 
 ### Background color swatches (update acf)
 There is now a cloneable `Background Colors` ACF group, which is cloned into sections like the Centered Text Block and to which you can add in theme colors as needed. 
