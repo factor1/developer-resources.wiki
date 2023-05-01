@@ -545,6 +545,51 @@ Unless told otherwise, always include “Site by factor1” in the footer.
 }
 ```
 
+## Custom WooCommerce Add to Cart Form (with quantity parameter)
+
+Add these snippets to your PHP & JS functions to make use of WooCommerce's built-in quantity parameter:
+
+PHP Function (adds this as a shortcode option)
+```
+function custom_add_to_cart( $atts = array(), $content = null ) {
+  $id = get_the_ID(); 
+
+  $form = '
+    <form class="custom-add-to-cart">
+      <input type="number" name="quantity" id="quantity" min="0" max="100" step="1" value="1" />
+      <input type="hidden" value="' . $id . '" name="product_id" id="product_id" />
+      <input type="hidden" value="' . esc_url(wc_get_cart_url()) . '" name="cart" id="cart" />
+      <button type="submit" class="button--primary">Add to Cart</button>
+    </form>
+  ';
+
+  return $form;
+}
+add_shortcode('custom_add_to_cart', 'custom_add_to_cart');
+```
+
+JS 'Redirect' (requires DOMPurify: `yarn add dompurify`)
+```
+import * as DOMPurify from 'dompurify';
+
+...
+
+// Pass variable to query string
+$("form.custom-add-to-cart").on("submit", function(e) {
+  e.preventDefault();
+
+  let data = $(this).find(":input"),
+    qty = DOMPurify.sanitize(data[0].value),
+    product = DOMPurify.sanitize(data[1].value),
+    cart = DOMPurify.sanitize(data[2].value);
+
+  let newUrl = `${cart}?add-to-cart=${product}&quantity=${qty}`;
+
+  window.location.href = newUrl;
+});
+```
+
+
 ## MISC PHP Functions 
 
 Here's some other common functions to add in as needed.
