@@ -1,6 +1,6 @@
 Link to blueprint zip: https://github.com/factor1/developer-resources/tree/master/F1%20Small%20Site%20Blueprint
 
-(f1-small-site-2.03.zip is the most current version)
+(f1-small-site-2.06.zip is the most current version)
 
 Link to demo theme: https://github.com/factor1/f1-demo-theme
 
@@ -81,7 +81,11 @@ Here is a brief list of files that will likely need changes for your theme
 - `header.php `
 	- Add a theme color to the meta theme color (line 12)
 
+#### General Updates
 
+Not every site will need all of the available features included in this blueprint. To keep things as simple as possible for the client in question, delete features that aren't needed. Refer to the site design/tech notes to determine which features can be deleted. 
+
+For example, hero sections may not use background videos at all. If this is the case, delete the relevant ACF fields & code.
 
 ## Version 2.0 New Features 
 In addition to the latest versions of WP & our regular plugins (as of 3/2023), version 2 comes with several new features & changes to the existing ACF groups. (A [new ACF zip](https://github.com/factor1/f1-demo-theme/blob/master/demo-theme-acf.json.zip) has also been included in the demo theme.)
@@ -109,7 +113,13 @@ There is now a cloneable `Background Colors` ACF group, which is cloned into sec
 In lieu of installing the ACF color swatches plugin, our theme now automatically appends color swatches to that list. 
 
 ### Available Shortcodes
-Our theme now includes 3 shortcodes by default: `[name]`, `[social_links]`, and `[social_share_links]`. Details as to options for these and how they work can be found under the `Shortcodes` tab in `Site Options`.
+Our theme now includes 3 shortcodes by default: `[name]`, `[social_links]`, `[social_share_links]`, and `[typewriter_text]`. Details as to options for these and how they work can be found under the `Shortcodes` tab in `Site Options`.
 
 ### Automated admin styles
 Our theme now [automatically pulls various styles](https://github.com/factor1/f1-demo-theme/blob/master/assets/scss/admin-styles.scss) into the admin, so there is no longer a need to manually create an `editor-styles.css` file. 
+
+### New Slider Library (SplideJS)
+As of version 2.06, our demo theme uses [SplideJS](https://splidejs.com/guides/getting-started/) in place of Slick Slider. SplideJS doesn't not need jQuery so we save some processing power by this switch. 
+
+### Font Awesome version
+As of version 2.06, our theme defaults to using Font Awesome 6.
