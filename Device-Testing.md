@@ -7,22 +7,17 @@ Here is our current testing lineup, which can be found in our project contracts 
 - Chrome (latest)
 - Firefox (latest)
 
-### Windows 10
+### Windows 11
 (You may use BrowserStack or the in-office Razer Blade Stealth for this testing)
 - Edge (latest)
-- IE 11
 - Chrome
 - Firefox 
-
-### Windows 8
-Windows 8 can be found in BrowserStack
-- IE10
 
 ### Android 
 These can be found in BrowserStack
 
 #### Phones 
-- Google Pixel 2 (Chrome)
+- Google Pixel 6 (Chrome)
 - Google Nexus 6P (Chrome)
 
 #### Tablets 
@@ -31,12 +26,10 @@ These can be found in BrowserStack
 ### iOS
 
 #### Phones 
-- iPhone X (Safari)
-- iPhone 6s (Safari)
+- iPhone 11 & up (Safari)
 
 #### Tablets 
-- iPad 5th (Safari)
-- iPad Mini 3 (Safari)
+- iPad 2018 & up (Safari)
 
 ## Larger Sites 
 When it comes to some of our "larger" sites, we may do more of a deep dive on device testing as it pertains to their audience target audience. This will be on a case by case basis or when certain issues pop up. 
