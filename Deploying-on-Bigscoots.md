@@ -37,3 +37,5 @@ As of January 2025, we now host the vast majority of our sites on [Bigscoots](ht
 - Create an FTP user under the "FTP Details" metabox. Add these credentials to 1password
 
 8. Under the "WordPress" tab, create the `factor1admin` user using our `development@factor1studios.com` email 
+
+9. Proceed with migrating your site to the new install on Bigscoots (including plugins, theme, and uploads)
