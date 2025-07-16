@@ -47,7 +47,7 @@ This blueprint should include both the plugins and a theme named `f1-demo-theme`
 3. Under “Site Options,” update the header and footer logos
 4. Update all menus under Appearance > Menus
 
-* If ACF field groups are missing, there is a zipped `demo-theme-acf.json.zip` export within the theme that you can import under Custom Fields > Tools (but see note below regarding version 2.14's ACF json sync feature)
+* If ACF field groups are missing, there is a zipped `demo-theme-acf.json.zip` export within the theme that you can import under Custom Fields > Tools (but see note below regarding [version 2.14's ACF json sync feature](https://github.com/factor1/developer-resources/wiki/Factor1-Small-Site-Setup#acf-json-sync))
 
 #### Styling Updates
 
