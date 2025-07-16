@@ -47,7 +47,7 @@ This blueprint should include both the plugins and a theme named `f1-demo-theme`
 3. Under “Site Options,” update the header and footer logos
 4. Update all menus under Appearance > Menus
 
-* If ACF field groups are missing, there is a zipped `demo-theme-acf.json.zip` export within the theme that you can import under Custom Fields > Tools
+* If ACF field groups are missing, there is a zipped `demo-theme-acf.json.zip` export within the theme that you can import under Custom Fields > Tools (but see note below regarding version 2.14's ACF json sync feature)
 
 #### Styling Updates
 
@@ -102,10 +102,16 @@ Within the button repeater group, you'll see a `Button Preview` ACF message fiel
 
 This preview window will inherit the button styles [you set on the front end](https://github.com/factor1/developer-resources/wiki/Factor1-Small-Site-Setup#styling-updates) (make sure to align these with the classes set in the `Button Color` sub-field in the repeater). 
 
+#### Version 2.14 update
+As of version 2.14, the buttons component is cloned throughout the site as a "Group" clone field (instead of "Seamless"). This allows for a cleaner admin UI as well as the ability to use conditional logic as needed.
+
 ### Background images (hero & banner)
 Background images are now also a cloneable ACF group, and by default are used within the Hero & Banner sections. 
 
 There are options to select the thumbnail size (add options from your theme as needed) as well as percent-based horizontal and vertical alignment of the background image. There is also an option to include an overlay on the image.
+
+#### Version 2.14 update
+As of version 2.14, the background image component is cloned throughout the site as a "Group" clone field (instead of "Seamless"). This allows for a cleaner admin UI as well as the ability to use conditional logic as needed.
 
 ### Background color swatches (update acf)
 There is now a cloneable `Background Colors` ACF group, which is cloned into sections like the Centered Text Block and to which you can add in theme colors as needed. 
@@ -123,3 +129,15 @@ As of version 2.06, our demo theme uses [SplideJS](https://splidejs.com/guides/g
 
 ### Font Awesome version
 As of version 2.06, our theme defaults to using Font Awesome 6.
+
+### New Blog Options
+As of version 2.14, the blog now has an admin-selectable option of using either pagination or a "Load more" button on blog views. The blog also has the ability to customize meta data on blog archive views vs individual posts as well as a related posts section.
+
+### Hidden/"Draft" Mode on Flexible Layout Sections
+As of version 2.14, Page Sections now have a "Hide Section?" toggle that hides the section from the published page. This allows clients the ability to save a section in "Draft mode," so to speak, without having to delete it entirely.
+
+Sections that are hidden will display a "Hidden" flag for easy admin navigation.
+!["Hidden" flag ](F1 Tools/hidden-mode.png) 
+
+### ACF JSON sync
+As of version 2.14, ACF fields will now be saved into the theme via ACF's built-in json sync feature.
