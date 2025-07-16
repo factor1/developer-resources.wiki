@@ -137,7 +137,7 @@ As of version 2.14, the blog now has an admin-selectable option of using either 
 As of version 2.14, Page Sections now have a "Hide Section?" toggle that hides the section from the published page. This allows clients the ability to save a section in "Draft mode," so to speak, without having to delete it entirely.
 
 Sections that are hidden will display a "Hidden" flag for easy admin navigation.
-!["Hidden" flag ](F1 Tools/hidden-mode.png) 
+![Hidden flag](https://github.com/factor1/developer-resources/blob/master/F1%20Tools/hidden-mode.png)
 
 ### ACF JSON sync
 As of version 2.14, ACF fields will now be saved into the theme via ACF's built-in json sync feature.
