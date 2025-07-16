@@ -1,6 +1,6 @@
 Link to blueprint zip: https://github.com/factor1/developer-resources/tree/master/F1%20Small%20Site%20Blueprint
 
-(f1-small-site-2.06.zip is the most current version)
+(f1-small-site-2.14.zip is the most current version)
 
 Link to demo theme: https://github.com/factor1/f1-demo-theme
 
