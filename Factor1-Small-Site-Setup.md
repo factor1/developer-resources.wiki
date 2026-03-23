@@ -35,7 +35,7 @@ This blueprint should include both the plugins and a theme named `f1-demo-theme`
 4. Package Installation
 	- Run `yarn` to install theme packages
 	- Run `yarn build` to compile theme assets
-        * This blueprint will eventually be updated to run on the latest versions of Node.js and yarn. For now, this theme runs on node version 14.21.3 and yarn version 1.22.1.
+        *** This blueprint will eventually be updated to run on the latest versions of Node.js and yarn. For now, this theme runs on node version 14.21.3 and yarn version 1.22.1.**
 5. Create git repo and add to Github 
 	- `git init`, `git add .` , `git commit -m “Initial commit of theme files”`
 	- Create a new repository in Github and follow the instructions to commit an existing repo from the command line
