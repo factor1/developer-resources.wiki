@@ -1,6 +1,6 @@
 Link to blueprint zip: https://github.com/factor1/developer-resources/tree/master/F1%20Small%20Site%20Blueprint
 
-(f1-small-site-2.14.zip is the most current version)
+(f1-blueprint-3.0.zip is the most current version)
 
 Link to demo theme: https://github.com/factor1/f1-demo-theme
 
@@ -142,3 +142,25 @@ Sections that are hidden will display a "Hidden" flag for easy admin navigation.
 
 ### ACF JSON sync
 As of version 2.14, ACF fields will now be saved into the theme via ACF's built-in json sync feature.
+
+## Version 3.0 Updates
+
+### `node` and `yarn` updates
+As of v3.0, the blueprint now runs on the latest versions of Node (v24) and Yarn (as of the time of this writing). 
+
+Additionally, tasks previously handled by Gulp (image compression and browsersync capabilities) have been migrated to existing managers, and Gulp has been removed.
+
+### SCSS Changes
+This theme no longer uses any SASS/SCSS `@import` statements, as this feature has been [deprecated](https://sass-lang.com/blog/import-is-deprecated/).
+
+In general, `@use` replaces old `@import` statements, and namespacing has been added where necessary in SCSS component files. 
+
+### Bulma.io
+Ginger Grid is no longer included by default in the blueprint, as it is no longer actively maintained. 
+
+This blueprint instead pulls certain features from the CSS framework [Bulma](https://bulma.io/). Specifically, the following features are included by default in this blueprint:
+- [Grid](https://bulma.io/documentation/grid/fixed-grid/)
+- [Container](https://bulma.io/documentation/layout/container/)
+- [Flexbox](https://bulma.io/documentation/helpers/flexbox-helpers/), [typography](https://bulma.io/documentation/helpers/typography-helpers/), and [visibility](https://bulma.io/documentation/helpers/typography-helpers/) helpers
+
+Bulma's framework includes many more modules that can be included as needed, but the ones listed above have been pulled in by default to recreate a similar grid framework to Ginger Grid.
