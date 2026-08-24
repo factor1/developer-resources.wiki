@@ -6,6 +6,7 @@ Link to demo theme: https://github.com/factor1/f1-demo-theme
 
 ## How to Import a Blueprint in Local
 
+### Mac
 1. Under your Mac's Finder menu, go to Go > Go to Folder
 2. Enter `~/Library/Application Support/Local` in the field
 3. Put the .zip folder in the blueprints subfolder
